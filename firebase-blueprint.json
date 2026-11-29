@@ -1,0 +1,131 @@
+{
+  "project": "Harmony Interior Business Management System",
+  "businessModel": "Made-to-Order / Order-Based Procurement (No Warehouse Inventory)",
+  "locale": "id-ID",
+  "currency": "IDR",
+  "timezone": "Asia/Jakarta",
+  "roles": ["owner", "admin", "sales", "surveyor", "operations", "finance", "installer"],
+  "entities": {
+    "UserProfile": {
+      "description": "Authenticated user profile linking user to Harmony Interior workspace and role.",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "workspaceId": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "admin", "sales", "surveyor", "operations", "finance", "installer"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      }
+    },
+    "WorkspaceSettings": {
+      "description": "Business identity, payment terms, customizable product/supplier/expense categories, and numbering config.",
+      "properties": {
+        "businessName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "businessProfile": { "type": "string" },
+        "bankAccounts": { "type": "list<map>" },
+        "paymentTerms": { "type": "string" },
+        "defaultDpPercent": { "type": "number" },
+        "quotationValidityDays": { "type": "number" },
+        "orderNumberPrefix": { "type": "string" },
+        "quotationNumberPrefix": { "type": "string" },
+        "poNumberPrefix": { "type": "string" },
+        "productCategories": { "type": "list<string>" },
+        "supplierCategories": { "type": "list<string>" },
+        "expenseCategories": { "type": "list<string>" },
+        "themeVariant": { "type": "string", "enum": ["ivory_forest", "warm_linen"] },
+        "updatedAt": { "type": "timestamp" },
+        "updatedBy": { "type": "string" }
+      }
+    },
+    "Customer": {
+      "description": "CRM customer record with property type, lead source, and WhatsApp deduplication key.",
+      "properties": {
+        "customerCode": { "type": "string" },
+        "name": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "whatsappNormalized": { "type": "string" },
+        "altPhone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "city": { "type": "string" },
+        "installationLocation": { "type": "string" },
+        "propertyType": { "type": "string", "enum": ["rumah", "apartemen", "kantor", "hotel", "lainnya"] },
+        "source": { "type": "string", "enum": ["instagram", "whatsapp", "referral", "walk_in", "lainnya"] },
+        "firstContactDate": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" },
+        "createdBy": { "type": "string" }
+      }
+    },
+    "Lead": {
+      "description": "Pre-order prospect pipeline with follow-up schedule and conversion to customer/order.",
+      "properties": {
+        "name": { "type": "string" },
+        "contact": { "type": "string" },
+        "source": { "type": "string" },
+        "needs": { "type": "string" },
+        "estimatedValue": { "type": "number" },
+        "nextFollowUpDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["new_lead", "contacted", "survey_scheduled", "survey_completed", "quotation_sent", "negotiation", "won", "lost"] },
+        "lostReason": { "type": "string" },
+        "convertedCustomerId": { "type": "string" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" },
+        "createdBy": { "type": "string" }
+      }
+    },
+    "Order": {
+      "description": "Central Made-to-Order custom curtain job tracking 16 workflow stages, payments, and procurement.",
+      "properties": {
+        "orderNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "projectName": { "type": "string" },
+        "orderDate": { "type": "string" },
+        "quotationId": { "type": "string" },
+        "status": { "type": "string", "enum": ["new_order", "waiting_dp", "confirmed", "procurement_needed", "po_sent", "material_ordered", "material_received", "production_sewing", "quality_control", "ready_for_installation", "installation_scheduled", "installation_in_progress", "completed", "closed", "on_hold", "cancelled"] },
+        "totalAmount": { "type": "number" },
+        "dpAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "remainingAmount": { "type": "number" },
+        "estimatedCost": { "type": "number" },
+        "targetCompletionDate": { "type": "string" },
+        "targetInstallationDate": { "type": "string" },
+        "timeline": { "type": "list<map>" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" },
+        "createdBy": { "type": "string" }
+      }
+    }
+  },
+  "collections": [
+    "/users/{userId}",
+    "/workspaces/{workspaceId}",
+    "/workspaces/{workspaceId}/members/{memberId}",
+    "/workspaces/{workspaceId}/settings/{settingId}",
+    "/workspaces/{workspaceId}/customers/{customerId}",
+    "/workspaces/{workspaceId}/leads/{leadId}",
+    "/workspaces/{workspaceId}/surveys/{surveyId}",
+    "/workspaces/{workspaceId}/measurementAreas/{areaId}",
+    "/workspaces/{workspaceId}/quotations/{quotationId}",
+    "/workspaces/{workspaceId}/orders/{orderId}",
+    "/workspaces/{workspaceId}/suppliers/{supplierId}",
+    "/workspaces/{workspaceId}/purchaseOrders/{poId}",
+    "/workspaces/{workspaceId}/productionJobs/{jobId}",
+    "/workspaces/{workspaceId}/installations/{installationId}",
+    "/workspaces/{workspaceId}/payments/{paymentId}",
+    "/workspaces/{workspaceId}/expenses/{expenseId}",
+    "/workspaces/{workspaceId}/tasks/{taskId}",
+    "/workspaces/{workspaceId}/documents/{documentId}",
+    "/workspaces/{workspaceId}/activityLogs/{logId}"
+  ]
+}

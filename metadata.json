@@ -1,0 +1,6 @@
+{
+  "name": "Harmony Interior",
+  "description": "Harmony Interior Business Management System — Sistem manajemen operasional Made-to-Order untuk bisnis gorden custom (CRM, Survey, Quotation, Order, Procurement/PO, Produksi, Pemasangan & Keuangan) berbasis Web PWA dan Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
